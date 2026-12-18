@@ -1,13 +1,17 @@
+from pathlib import Path
+
 import pandas as pd
 import streamlit as st
 
 st.set_page_config(page_title="Retail Forecast Viewer", layout="wide")
 
+DATA = Path(__file__).parent / "data"
+
 
 @st.cache_data
 def load():
-    fc = pd.read_csv("data/forecasts.csv", parse_dates=["Date"])
-    hist = pd.read_csv("data/history.csv", parse_dates=["Date"])
+    fc = pd.read_csv(DATA / "forecasts.csv", parse_dates=["Date"])
+    hist = pd.read_csv(DATA / "history.csv", parse_dates=["Date"])
     return fc, hist
 
 
