@@ -1,0 +1,44 @@
+RETAIL DEMAND FORECASTING - POWER BI DAX MEASURES
+Create each one with: right-click table validation_results > New measure > paste.
+Table names used: validation_results, weekly_totals (the two CSV files in data\processed).
+
+---------- BASIC TOTALS ----------
+
+Actual Sales = SUM(validation_results[Actual])
+
+Model Forecast = SUM(validation_results[Model])
+
+Baseline Forecast = SUM(validation_results[Baseline])
+
+---------- ERROR (MAE) ----------
+
+Model MAE = AVERAGE(validation_results[Model_Error])
+
+Baseline MAE = AVERAGE(validation_results[Baseline_Error])
+
+Error Reduction % = DIVIDE([Baseline MAE] - [Model MAE], [Baseline MAE])
+
+---------- WEIGHTED ERROR (WMAE: holiday weeks count 5 times) ----------
+
+Model WMAE =
+DIVIDE(
+    SUMX(validation_results, validation_results[Model_Error] * IF(validation_results[IsHoliday], 5, 1)),
+    SUMX(validation_results, IF(validation_results[IsHoliday], 5, 1))
+)
+
+Baseline WMAE =
+DIVIDE(
+    SUMX(validation_results, validation_results[Baseline_Error] * IF(validation_results[IsHoliday], 5, 1)),
+    SUMX(validation_results, IF(validation_results[IsHoliday], 5, 1))
+)
+
+WMAE Reduction % = DIVIDE([Baseline WMAE] - [Model WMAE], [Baseline WMAE])
+
+---------- CHECK VALUES (all rows, no filters) ----------
+Model MAE          = 1,618.54
+Baseline MAE       = 1,716.90
+Error Reduction %  = about 5.7%
+Model WMAE         = 1,620.24
+Baseline WMAE      = 1,743.56
+WMAE Reduction %   = about 7.1%
+Rows               = 37,442

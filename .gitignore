@@ -1,0 +1,7 @@
+data/raw/
+.venv/
+.vscode/
+.ipynb_checkpoints/
+__pycache__/
+*.zip
+*.pbix
